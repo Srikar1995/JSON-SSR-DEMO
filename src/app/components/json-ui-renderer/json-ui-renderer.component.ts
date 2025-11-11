@@ -19,7 +19,7 @@ import { JsonDataGridComponent } from '../json-data-grid/json-data-grid.componen
         <ng-container *ngIf="toAlert(block) as alertBlock">
           <app-json-alert
             [config]="alertBlock.config"
-            [title]="alertBlock.title"
+            [title]="alertBlock.title ?? routeLabel"
           ></app-json-alert>
         </ng-container>
 
@@ -44,6 +44,7 @@ import { JsonDataGridComponent } from '../json-data-grid/json-data-grid.componen
 export class JsonUiRendererComponent {
   @Input({ required: true }) structure!: JsonLayout;
   @Input({ required: true }) data: Record<string, unknown> = {};
+  @Input() routeLabel?: string;
 
   trackBlock(_: number, block: JsonLayoutBlock) {
     return block.name;

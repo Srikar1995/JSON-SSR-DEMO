@@ -22,7 +22,19 @@ export function app(): express.Express {
   }));
 
   server.get('*', (req, res, next) => {
-    if (disableSsr) {
+    const csrRoutes = new Set(['/csr']);
+    const ssrRoutes = new Set(['/', '/ssr']);
+
+    const path = req.path;
+    const wantsCsr = csrRoutes.has(path) || path.startsWith('/csr/');
+    const wantsSsr = ssrRoutes.has(path) || path.startsWith('/ssr/');
+
+    if (disableSsr || wantsCsr) {
+      res.sendFile(indexHtml);
+      return;
+    }
+
+    if (!wantsSsr) {
       res.sendFile(indexHtml);
       return;
     }
